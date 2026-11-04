@@ -1,8 +1,7 @@
 import { motion } from "motion/react";
-import { GraduationCap, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import SectionHeading from "./SectionHeading.jsx";
-import { profile, education as educationIds } from "../data/cv.js";
+import { education as educationIds } from "../data/cv.js";
 
 const easeOut = [0.16, 1, 0.3, 1];
 
@@ -12,67 +11,72 @@ export default function About() {
   const interests = t("interests", { returnObjects: true });
 
   return (
-    <section id="about" className="relative px-6 sm:px-10 lg:px-16 py-24">
-      <div className="max-w-6xl mx-auto">
+    <section id="about" className="relative px-6 py-20 sm:px-10 lg:px-16 lg:py-24">
+      <div className="mx-auto max-w-6xl">
         <SectionHeading
           index={t("about.index")}
           label={t("about.label")}
           title={t("about.title")}
         />
 
-        <div className="grid lg:grid-cols-5 gap-6">
-          {/* Statement card */}
+        <div className="grid gap-6 lg:grid-cols-12">
+          {/* statement */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 22 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.7, ease: easeOut}}
-            className="paper lg:col-span-3 p-8 sm:p-10"
+            transition={{ duration: 0.6, ease: easeOut }}
+            className="cell ticks lg:col-span-7 p-7 sm:p-9"
           >
-            <p className="text-2xl sm:text-3xl font-light leading-snug text-paperink">
+            <p className="label mb-6">A.01 / STATEMENT</p>
+            <p className="text-[1.35rem] font-light leading-[1.45] tracking-[-0.01em] text-ink sm:text-[1.6rem]">
               {t("profile.summary")}
             </p>
-            <div className="mt-8 flex flex-wrap gap-2.5">
-              {skills.map((s) => (
-                <span
-                  key={s}
-                  className="rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-[13px] font-normal text-paperink/80"
-                >
-                  {s}
-                </span>
-              ))}
+
+            <div className="mt-8 border-t border-hair pt-6">
+              <p className="label mb-4">TOOLKIT</p>
+              <div className="flex flex-wrap gap-2">
+                {skills.map((s) => (
+                  <span
+                    key={s}
+                    className="label label-ink cursor-default border border-hair px-2.5 py-1.5 transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+                  >
+                    {s}
+                  </span>
+                ))}
+              </div>
             </div>
           </motion.div>
 
-          {/* Education + interests */}
-          <div className="lg:col-span-2 flex flex-col gap-6">
+          {/* education + interests */}
+          <div className="flex flex-col gap-6 lg:col-span-5">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.7, ease: easeOut, delay: 0.1 }}
-              className="paper p-8 flex-1"
+              transition={{ duration: 0.6, ease: easeOut, delay: 0.08 }}
+              className="cell p-7"
             >
-              <div className="flex items-center gap-2.5 text-paperlabel mb-6">
-                <GraduationCap size={18} />
-                <span className="text-[13px] uppercase tracking-[0.2em]">
-                  {t("about.education")}
-                </span>
-              </div>
-              <ol className="space-y-6">
-                {educationIds.map((id) => {
+              <p className="label mb-5">{t("about.education")}</p>
+              <ol>
+                {educationIds.map((id, i) => {
                   const e = t(`education.${id}`, { returnObjects: true });
                   return (
                     <li
                       key={id}
-                      className="relative pl-5 border-l-2 border-paperink/10"
+                      className={`flex items-baseline justify-between gap-4 py-4 ${
+                        i === 0 ? "pt-0" : "border-t border-hair"
+                      }`}
                     >
-                      <span className="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-sprout-deep" />
-                      <p className="font-medium text-paperink leading-snug">
-                        {e.school}
-                      </p>
-                      <p className="text-sm text-paperink/70 mt-0.5">{e.degree}</p>
-                      <p className="text-xs text-paperlabel mt-1">{e.period}</p>
+                      <div>
+                        <p className="text-[15px] font-medium leading-snug text-ink">
+                          {e.school}
+                        </p>
+                        <p className="mt-0.5 text-[13px] text-inksoft">
+                          {e.degree}
+                        </p>
+                      </div>
+                      <span className="label whitespace-nowrap">{e.period}</span>
                     </li>
                   );
                 })}
@@ -80,28 +84,23 @@ export default function About() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.7, ease: easeOut, delay: 0.18 }}
-              className="rounded-[28px] p-8 bg-moss-600 border border-white/10"
+              transition={{ duration: 0.6, ease: easeOut, delay: 0.16 }}
+              className="cell flex-1 p-7"
             >
-              <div className="flex items-center gap-2.5 text-white/60 mb-5">
-                <Sparkles size={18} className="text-sprout" />
-                <span className="text-[13px] uppercase tracking-[0.2em]">
-                  {t("about.outsideWork")}
-                </span>
-              </div>
-              <div className="flex flex-wrap gap-2.5">
+              <p className="label mb-5">{t("about.outsideWork")}</p>
+              <ul className="flex flex-wrap gap-x-5 gap-y-2">
                 {interests.map((i) => (
-                  <span
+                  <li
                     key={i}
-                    className="pill-dark rounded-full px-3.5 py-1.5 text-[13px]"
+                    className="text-[14px] text-inksoft before:mr-2 before:text-inkmute before:content-['+']"
                   >
                     {i}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </motion.div>
           </div>
         </div>

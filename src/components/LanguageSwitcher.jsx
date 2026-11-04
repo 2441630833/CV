@@ -2,25 +2,26 @@ import { useTranslation } from "react-i18next";
 import { LOCALES } from "../i18n/index.js";
 
 /**
- * Compact EN / 中文 toggle. Persisted via i18n's languageChanged handler
- * (localStorage key "cv-lang"); initial language auto-detected from the
- * browser or stored preference.
+ * Compact EN / 中文 toggle — hairline segmented control (line-art style).
+ * Persisted via i18n's languageChanged handler (localStorage key "cv-lang");
+ * initial language auto-detected from browser or stored preference.
+ *
+ * variant="solid" renders on an ink background (inverted hairline).
  */
-export default function LanguageSwitcher({ variant = "dock" }) {
+export default function LanguageSwitcher({ variant = "default" }) {
   const { i18n } = useTranslation();
   const current = i18n.language === "zh-CN" ? "zh-CN" : "en";
-
-  const dark = variant === "dark";
+  const inverted = variant === "dark" || variant === "solid";
 
   return (
     <div
       role="group"
       aria-label="Language"
-      className={`inline-flex items-center rounded-lg p-0.5 ${
-        dark ? "bg-white/8 border border-white/12" : "bg-black/5"
+      className={`inline-flex items-center border ${
+        inverted ? "border-paper/35" : "border-hair"
       }`}
     >
-      {LOCALES.map((locale) => {
+      {LOCALES.map((locale, i) => {
         const active = current === locale.code;
         return (
           <button
@@ -29,14 +30,20 @@ export default function LanguageSwitcher({ variant = "dock" }) {
             onClick={() => i18n.changeLanguage(locale.code)}
             aria-pressed={active}
             lang={locale.code === "zh-CN" ? "zh-CN" : "en"}
-            className={`h-8 min-w-[2.4rem] px-2 rounded-md text-[11px] font-medium tracking-[0.08em] transition-colors duration-200 ${
-              dark
-                ? active
-                  ? "bg-[#f2f3ef] text-[#23261f]"
-                  : "text-white/55 hover:text-white"
-                : active
-                  ? "bg-moss-700 text-white"
-                  : "text-paperink/55 hover:text-paperink"
+            className={`h-7 min-w-[2.6rem] px-2 font-mono text-[10.5px] uppercase tracking-[0.18em] transition-colors duration-200 ${
+              i > 0
+                ? inverted
+                  ? "border-l border-paper/35"
+                  : "border-l border-hair"
+                : ""
+            } ${
+              active
+                ? inverted
+                  ? "bg-paper text-ink"
+                  : "bg-ink text-paper"
+                : inverted
+                  ? "text-paper/60 hover:text-paper"
+                  : "text-inkmute hover:text-ink"
             }`}
           >
             {locale.label}

@@ -1,30 +1,22 @@
-@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-sans: "Lexend", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Sylva inner-green palette */
-  --moss-900: #383b34;
-  --moss-800: #4a4d44;
-  --moss-700: #2f3529;
-  --moss-600: #263025;
-
-  --ink: #ffffff;
-  --ink-soft: rgba(255, 255, 255, 0.66);
-  --ink-faint: rgba(255, 255, 255, 0.44);
-  --rule: rgba(255, 255, 255, 0.1);
-
-  --card: #f2f3ef;
-  --card-ink: #23261f;
-  --card-label: #7c8177;
-
-  --sprout: #cfe6b8;
-  --sprout-deep: #9ec68c;
+  /* Line-drawing palette: paper, ink, hairline */
+  --paper: #f7f6f2;
+  --paper-deep: #edede5;
+  --ink: #12120f;
+  --ink-soft: #54544c;
+  --ink-mute: #8d8d84;
+  --hair: #d9d7ce;
+  --hair-soft: rgba(18, 18, 15, 0.08);
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -40,9 +32,8 @@ body,
   min-height: 100%;
 }
 
-/* Clear the fixed floating dock when jumping to a section */
 section[id] {
-  scroll-margin-top: 84px;
+  scroll-margin-top: 72px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -54,35 +45,118 @@ section[id] {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink);
-  background: var(--moss-900);
+  background: var(--paper);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
-/* ── Atmosphere: a living dark-olive ground with pools of light ───────── */
-.ground {
-  background:
-    radial-gradient(60% 46% at 24% 82%, rgba(232, 238, 222, 0.1) 0%, rgba(232, 238, 222, 0) 72%),
-    radial-gradient(70% 56% at 92% 4%, rgba(24, 28, 20, 0.35) 0%, rgba(24, 28, 20, 0) 66%),
-    radial-gradient(80% 52% at 50% 118%, rgba(238, 243, 231, 0.14) 0%, rgba(238, 243, 231, 0.04) 70%, rgba(238, 243, 231, 0) 90%),
-    var(--moss-800);
+::selection {
+  background: var(--ink);
+  color: var(--paper);
 }
 
-/* fine grain over the dark ground */
-.grain::before {
+/* ── Hairline blueprint grid ──────────────────────────────────────────── */
+.blueprint {
+  background-image:
+    linear-gradient(to right, var(--hair-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hair-soft) 1px, transparent 1px);
+  background-size: 88px 88px;
+}
+
+/* ── Mono technical label ─────────────────────────────────────────────── */
+.label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.label-ink {
+  color: var(--ink);
+}
+
+/* ── Outlined display type ────────────────────────────────────────────── */
+.outline-type {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ink);
+}
+
+/* ── Corner ticks on a hairline frame ─────────────────────────────────── */
+.ticks {
+  position: relative;
+}
+.ticks::before,
+.ticks::after {
   content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 1;
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-color: var(--ink);
+  border-style: solid;
   pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.55;
+}
+.ticks::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+.ticks::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
 }
 
-/* ── Typewriter cursor ────────────────────────────────────────────────── */
+/* ── Cells joined by hairlines (table-like lists) ─────────────────────── */
+.cell {
+  border: 1px solid var(--hair);
+  background: var(--paper);
+  transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+}
+.cell:hover {
+  border-color: var(--ink);
+}
+
+/* Invert-on-hover row */
+.row-link {
+  transition: background 0.25s var(--ease), color 0.25s var(--ease),
+    padding 0.25s var(--ease);
+}
+.row-link:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.row-link:hover .label,
+.row-link:hover .cell-mute {
+  color: rgba(247, 246, 242, 0.62);
+}
+
+/* ── Thin underline that draws on hover ───────────────────────────────── */
+.ul-draw {
+  position: relative;
+}
+.ul-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out);
+}
+.ul-draw:hover::after,
+.ul-draw[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* ── Blinking typewriter caret ────────────────────────────────────────── */
 @keyframes blink {
   0%,
   100% {
@@ -96,146 +170,37 @@ body {
   animation: blink 1s step-end infinite;
 }
 
-/* ── Scroll-cue trickle ───────────────────────────────────────────────── */
-@keyframes trickle {
-  0% {
-    transform: translateY(-105%);
-    opacity: 0;
-  }
-  22% {
-    opacity: 1;
-  }
-  78% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(255%);
-    opacity: 0;
-  }
-}
-.animate-trickle {
-  animation: trickle 2.6s var(--ease) infinite;
-}
-
-/* ── Slow drift for the light pools ───────────────────────────────────── */
+/* ── Slow drifting line art ───────────────────────────────────────────── */
 @keyframes drift {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -22px, 0) scale(1.05);
+    transform: translate3d(0, -14px, 0);
   }
 }
 .animate-drift {
-  animation: drift 16s ease-in-out infinite;
+  animation: drift 18s ease-in-out infinite;
 }
 
-/* ── Glass dock ───────────────────────────────────────────────────────── */
-.dock {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 42%),
-    rgba(34, 40, 31, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow: 0 8px 24px rgba(10, 14, 8, 0.32), inset 0 1px rgba(255, 255, 255, 0.07);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+/* ── Marquee strip ────────────────────────────────────────────────────── */
+@keyframes slide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
-.dock-item {
-  transition: color 0.18s var(--ease), border-color 0.2s var(--ease),
-    background 0.2s var(--ease), transform 0.25s var(--ease-out);
-}
-.dock-item:hover {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.2);
-  background: rgba(31, 37, 28, 0.94);
-  transform: translateY(-2px);
-}
-.dock-mark {
-  background: #eef1e7;
-  border-color: #eef1e7;
-  color: #23261f;
-}
-.dock-mark:hover {
-  background: #fff;
-  border-color: #fff;
-  color: #1b1e18;
-}
-
-/* ── Paper cards on the dark ground ───────────────────────────────────── */
-.paper {
-  background: var(--card);
-  color: var(--card-ink);
-  border-radius: 28px;
-  box-shadow: 0 30px 70px rgba(16, 21, 13, 0.34);
-  transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease);
-}
-.paper:hover {
-  box-shadow: 0 40px 88px rgba(16, 21, 13, 0.44);
-}
-
-/* ── Glass pill button ────────────────────────────────────────────────── */
-.glass-pill {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02) 44%),
-    rgba(10, 12, 10, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  transition: box-shadow 0.35s var(--ease), background 0.35s var(--ease),
-    transform 0.35s var(--ease-out);
-}
-.glass-pill:hover {
-  transform: translateY(-2px);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03) 44%),
-    rgba(8, 10, 8, 0.5);
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-}
-
-/* ── Pointer parallax layers ──────────────────────────────────────────── */
-.par-layer {
-  transform:
-    perspective(1400px)
-    translate3d(calc(var(--px, 0) * var(--pd, 0) * -1px),
-      calc(var(--py, 0) * var(--pd, 0) * -0.62px), 0)
-    rotateY(calc(var(--px, 0) * var(--pr, 0) * 1deg))
-    rotateX(calc(var(--py, 0) * var(--pr, 0) * -0.7deg));
-  transition: transform 0.2s var(--ease-out);
-  will-change: transform;
-}
-
-/* ── Column guides + ghost wordmark ───────────────────────────────────── */
-.column-guides i {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, var(--rule) 12%,
-    var(--rule) 78%, rgba(255, 255, 255, 0) 100%);
-}
-.ghost-word {
-  color: rgba(255, 255, 255, 0.05);
-  letter-spacing: 0.12em;
-  user-select: none;
-  pointer-events: none;
-}
-
-/* skill / topic pills on dark */
-.pill-dark {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: var(--ink-soft);
-  transition: background 0.2s var(--ease), color 0.2s var(--ease),
-    border-color 0.2s var(--ease), transform 0.2s var(--ease-out);
-}
-.pill-dark:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
-  transform: translateY(-1px);
+.marquee {
+  animation: slide 38s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .par-layer,
   .animate-drift,
-  .animate-trickle {
+  .marquee,
+  .animate-blink {
     animation: none !important;
-    transform: none !important;
-    transition: none !important;
   }
 }

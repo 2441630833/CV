@@ -5,7 +5,7 @@ export default {
     extend: {
       fontFamily: {
         sans: [
-          "Lexend",
+          "Space Grotesk",
           "ui-sans-serif",
           "system-ui",
           "-apple-system",
@@ -13,18 +13,18 @@ export default {
           "Roboto",
           "sans-serif",
         ],
+        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       colors: {
-        moss: {
-          900: "#383b34",
-          800: "#4a4d44",
-          700: "#2f3529",
-          600: "#263025",
-        },
-        paper: "#f2f3ef",
-        paperink: "#23261f",
-        paperlabel: "#7c8177",
-        sprout: "#cfe6b8",
+        paper: "#f7f6f2",
+        paperdeep: "#edede5",
+        ink: "#12120f",
+        inksoft: "#54544c",
+        inkmute: "#8d8d84",
+        hair: "#d9d7ce",
+      },
+      letterSpacing: {
+        wider2: "0.2em",
       },
     },
   },
