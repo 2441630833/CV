@@ -172,6 +172,13 @@ export default {
         "Principal creator. Combines Graph Neural Networks with world models to produce the world's first predictable physics-fluid world model — a physical AI system that forecasts fluid behaviour for embodied-AI training and simulation.",
       highlights: ["Physical AI", "GNN", "Fluid prediction"],
     },
+    sim2realArm: {
+      name: "Embodied AI Robotic Arm — Sim2Real",
+      tag: "Embodied AI · Sim2Real",
+      blurb:
+        "End-to-end sim-to-real manipulation project for an embodied-AI robotic arm: training and validating control policies in high-fidelity simulation before zero-shot deployment to physical robot hardware.",
+      highlights: ["Sim2Real", "Robotic Arm", "Embodied AI"],
+    },
     simreadyPipeline: {
       name: "SimReady Data Pipeline (Image → USD)",
       tag: "Simulation · Lead",

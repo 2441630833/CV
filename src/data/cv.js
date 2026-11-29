@@ -43,7 +43,16 @@ export const projects = [
       { label: "mobiusai.si", url: "https://mobiusai.si" },
     ],
   },
-  { id: "physicalWorldModel", links: [] },
+  {
+    id: "physicalWorldModel",
+    video: "/videos/physical-world-model.mp4",
+    links: [],
+  },
+  {
+    id: "sim2realArm",
+    video: "/videos/sim2real-robot-arm.mp4",
+    links: [],
+  },
   { id: "simreadyPipeline", links: [] },
   {
     id: "isaacSimWebrtc",

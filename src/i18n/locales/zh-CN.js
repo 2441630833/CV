@@ -171,6 +171,13 @@ export default {
         "主要创造者。将图神经网络与世界模型相结合，打造出全球首个可预测的物理流体世界模型——一套为具身智能训练与仿真预测流体行为的物理 AI 系统。",
       highlights: ["物理 AI", "GNN", "流体预测"],
     },
+    sim2realArm: {
+      name: "具身智能机械臂 · Sim2Real",
+      tag: "具身智能 · Sim2Real",
+      blurb:
+        "面向具身智能机械臂的端到端 Sim2Real 迁移项目：在高保真仿真环境中完成策略训练与验证，并实现向真实机械臂硬件的零样本迁移部署。",
+      highlights: ["Sim2Real", "机械臂", "具身智能"],
+    },
     simreadyPipeline: {
       name: "SimReady 数据流水线（图像 → USD）",
       tag: "仿真 · 负责人",

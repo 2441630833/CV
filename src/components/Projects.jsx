@@ -49,6 +49,18 @@ export default function Projects() {
                   {d.blurb}
                 </p>
 
+                {p.video && (
+                  <div className="mt-5 overflow-hidden border border-hair bg-ink/5">
+                    <video
+                      src={p.video}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      className="aspect-video w-full object-cover"
+                    />
+                  </div>
+                )}
+
                 <div className="mt-auto pt-6">
                   <ul className="mb-5 flex flex-wrap gap-x-4 gap-y-1.5">
                     {d.highlights.map((h) => (
