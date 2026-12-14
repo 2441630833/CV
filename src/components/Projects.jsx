@@ -56,7 +56,7 @@ export default function Projects() {
                       controls
                       playsInline
                       preload="metadata"
-                      className="aspect-video w-full object-cover"
+                      className="w-full h-auto"
                     />
                   </div>
                 )}

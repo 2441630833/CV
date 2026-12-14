@@ -165,6 +165,12 @@ export default {
         "A self-evolving agentic development environment (ADE). Mobius gets smarter the more you use it: it observes how you work, distills successful operations into reusable Skills, and automatically matches the most relevant Skill to each task through an intent-recognition recommendation algorithm. The agent's capabilities accumulate with use instead of starting from zero every conversation.",
       highlights: ["Agentic IDE", "Self-evolving Skills", "Intent recognition"],
     },
+    robotUseAgent: {
+      name: "Robot-Use Agent",
+      tag: "Embodied AI",
+      blurb: "Our team is developing Robot-Use Agent with the PDVA architecture for real-world robotic tasks. In this simulation, a robotic arm scans the workpiece, positions the torch, follows the weld seam, and retracts.",
+      highlights: ["Robotics", "Welding simulation"],
+    },
     physicalWorldModel: {
       name: "Physical World Model (GNN + World Model)",
       tag: "Embodied AI · Lead",

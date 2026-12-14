@@ -164,6 +164,12 @@ export default {
         "一个自进化的智能体开发环境（ADE）。Mobius 越用越聪明：它观察你的工作方式，将成功的操作提炼为可复用的技能（Skills），并通过意图识别推荐算法为每个任务自动匹配最相关的技能。智能体的能力随使用不断积累，而不是每次对话都从零开始。",
       highlights: ["智能体 IDE", "自进化技能", "意图识别"],
     },
+    robotUseAgent: {
+      name: "Robot-Use Agent",
+      tag: "具身智能",
+      blurb: "我们正在基于 PDVA 架构开发 Robot-Use Agent，让智能体操控机器人完成现实任务。演示中，机械臂在仿真环境中扫描工件、定位焊枪、沿焊缝施焊，随后抬起焊枪。",
+      highlights: ["机器人", "焊接仿真"],
+    },
     physicalWorldModel: {
       name: "物理世界模型（GNN + 世界模型）",
       tag: "具身智能 · 负责人",

@@ -44,6 +44,11 @@ export const projects = [
     ],
   },
   {
+    id: "robotUseAgent",
+    video: "/videos/robot-use-agent.mp4",
+    links: [],
+  },
+  {
     id: "physicalWorldModel",
     video: "/videos/physical-world-model.mp4",
     links: [],
