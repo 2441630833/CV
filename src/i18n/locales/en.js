@@ -169,8 +169,8 @@ export default {
       name: "Autonomous AI Media & X Creator Pipeline",
       tag: "AI Agents · Self-Hosted",
       blurb:
-        "Self-hosted, end-to-end autonomous AI news intelligence, content generation, media extraction, and X (Twitter) publishing pipeline powered by Qwen4-35B-A3B-Ultra (256K context, dual Tesla P40 GPUs via Strata Engine) and FastAPI. Features container-isolated VPN egress (OpenVPN + Tinyproxy) with smart split-routing across 33 curated sources, deterministic anti-AI-smell scoring and rewriting, OAuth 2.0 PKCE auto-refresh with chunked video/image uploads and weighted-character auto-threading, and a 2-hour engagement feedback loop that cuts per-post API cost by 92.5% ($0.20 → $0.015).",
-      highlights: ["Qwen4-35B · Dual P40", "Docker + VPN Egress", "X API v2 · OAuth2", "Anti-AI Scoring"],
+        "Self-hosted, end-to-end autonomous AI news intelligence, content generation, media extraction, and X (Twitter) publishing pipeline powered by Qwen4-35B-A3B-Ultra (256K context, dual NVIDIA GPUs via Strata Engine) and FastAPI. Features container-isolated VPN egress (OpenVPN + Tinyproxy) with smart split-routing across 33 curated sources, deterministic anti-AI-smell scoring and rewriting, OAuth 2.0 PKCE auto-refresh with chunked video/image uploads and weighted-character auto-threading, and a 2-hour engagement feedback loop that cuts per-post API cost by 92.5% ($0.20 → $0.015).",
+      highlights: ["Qwen4-35B · Dual NVIDIA GPUs", "Docker + VPN Egress", "X API v2 · OAuth2", "Anti-AI Scoring"],
     },
     robotUseAgent: {
       name: "Robot-Use Agent",
