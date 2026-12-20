@@ -43,6 +43,7 @@ export const projects = [
       { label: "mobiusai.si", url: "https://mobiusai.si" },
     ],
   },
+  { id: "xAiPipeline", links: [] },
   {
     id: "robotUseAgent",
     video: "/videos/robot-use-agent.mp4",

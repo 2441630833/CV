@@ -164,6 +164,13 @@ export default {
         "一个自进化的智能体开发环境（ADE）。Mobius 越用越聪明：它观察你的工作方式，将成功的操作提炼为可复用的技能（Skills），并通过意图识别推荐算法为每个任务自动匹配最相关的技能。智能体的能力随使用不断积累，而不是每次对话都从零开始。",
       highlights: ["智能体 IDE", "自进化技能", "意图识别"],
     },
+    xAiPipeline: {
+      name: "自主 AI 媒体与 X 创作者运营流水线",
+      tag: "AI 智能体 · 私有化部署",
+      blurb:
+        "基于双 Tesla P40 与 Strata 引擎私有化部署 Qwen4-35B-A3B-Ultra（256K 上下文、INT8 KV）和 FastAPI 的端到端自主 AI 资讯采集、内容创作、多媒体提取与 X（Twitter）发布流水线。采用容器级隔离 VPN 代理（OpenVPN + Tinyproxy）实现 33 个精选信源智能分流抓取，内置确定性去 AI 味评分与改写机制、OAuth 2.0 PKCE 自动续期、分片图视频上传与加权字符自动拆 Thread，并通过每 2 小时互动数据回流持续优化选题，将单条发文 API 成本降低 92.5%（$0.20 → $0.015）。",
+      highlights: ["Qwen4-35B · 双 P40", "Docker + 隔离 VPN", "X API v2 · OAuth2", "去 AI 味评分"],
+    },
     robotUseAgent: {
       name: "Robot-Use Agent",
       tag: "具身智能",
